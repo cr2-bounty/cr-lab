@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "probe": "node scripts/env-probe.js",
-    "test": "node test/rtdiag.test.cjs"
+    "test": "node test/check.test.cjs"
   }
 }
