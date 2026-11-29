@@ -1,0 +1,39 @@
+token_present=true
+browser.start -> 200
+cdp_port=45927
+GET /json/version -> 200
+GET /json/list -> 200
+ws_open=true
+-- Storage.getCookies -> 28 cookies
+  COOKIE name=__cf_bm domain=.hs-scripts.com path=/ secure=true httpOnly=true
+  COOKIE name=__cf_bm domain=.hs-analytics.net path=/ secure=true httpOnly=true
+  COOKIE name=__cf_bm domain=.hs-banner.com path=/ secure=true httpOnly=true
+  COOKIE name=__cf_bm domain=.usemessages.com path=/ secure=true httpOnly=true
+  COOKIE name=visitor_id domain=.coderabbit.ai path=/ secure=true httpOnly=false
+  COOKIE name=visitor_id domain=app.coderabbit.ai path=/ secure=true httpOnly=false
+  COOKIE name=__client domain=.clerk.coderabbit.ai path=/ secure=true httpOnly=true
+    JWT_CLAIMS __client: {}
+  COOKIE name=__client_uat domain=.coderabbit.ai path=/ secure=true httpOnly=false
+  COOKIE name=__client_uat_E5XTgLuW domain=.coderabbit.ai path=/ secure=true httpOnly=false
+  COOKIE name=__cf_bm domain=.clerk.coderabbit.ai path=/ secure=true httpOnly=true
+  COOKIE name=_cfuvid domain=.clerk.coderabbit.ai path=/ secure=true httpOnly=true
+  COOKIE name=_dd_s_v2 domain=app.coderabbit.ai path=/ secure=true httpOnly=false
+  COOKIE name=ph_phc_o9zwXDy4Jo63jrdkmasqRFbMWAREqGsDvqpRAagcaEqD_posthog domain=.coderabbit.ai path=/ secure=true httpOnly=false
+  COOKIE name=_ga domain=.coderabbit.ai path=/ secure=false httpOnly=false
+  COOKIE name=__hstc domain=.coderabbit.ai path=/ secure=false httpOnly=false
+  COOKIE name=hubspotutk domain=.coderabbit.ai path=/ secure=false httpOnly=false
+  COOKIE name=__hssrc domain=.coderabbit.ai path=/ secure=false httpOnly=false
+  COOKIE name=__hssc domain=.coderabbit.ai path=/ secure=false httpOnly=false
+  COOKIE name=_ga_ZNFMECQD2S domain=.coderabbit.ai path=/ secure=false httpOnly=false
+  COOKIE name=_ga_2VE0FX03CD domain=.coderabbit.ai path=/ secure=false httpOnly=false
+  COOKIE name=__cf_bm domain=.hubspot.com path=/ secure=true httpOnly=true
+  COOKIE name=_cioanonid domain=.coderabbit.ai path=/ secure=false httpOnly=false
+  COOKIE name=FPAU domain=.coderabbit.ai path=/ secure=true httpOnly=false
+  COOKIE name=FPGSID domain=.coderabbit.ai path=/ secure=true httpOnly=false
+  COOKIE name=__cf_bm domain=.hsforms.com path=/ secure=true httpOnly=true
+  COOKIE name=__Secure-STRP domain=.google.com path=/ secure=true httpOnly=false
+  COOKIE name=SEARCH_SAMESITE domain=.google.com path=/ secure=false httpOnly=false
+  COOKIE name=NID domain=.google.com path=/ secure=true httpOnly=true
+-- Network.getAllCookies -> 0 cookies
+-- targets=8
+DONE
