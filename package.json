@@ -1,0 +1,9 @@
+{
+  "name": "cr-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CodeRabbit Verify beacon experiment",
+  "scripts": {
+    "test": "node scripts/verify-beacon.js"
+  }
+}
