@@ -1,0 +1,102 @@
+token_present=true len=64
+browser.start -> 200
+{"result":{"data":{"runtimeId":"4a2e2ab7-0fba-4a68-a7d2-7441d9313781","status":"ready","generation":1,"agentTurnActive":true,"developmentServers":[{"url":"https://app.coderabbit.ai/"}],"initialUrl":"https://app.coderabbit.ai/","display":90,"ports":{"vnc":45997,"cdp":40691,"stream":33481},"previewStreamGeneration":1,"startedAt":"2026-11-29T19:35:33.890Z"}}}
+cdp_port=40691
+GET /json/version -> 200
+{
+   "Browser": "Chrome/157.0.8103.78",
+   "File-Path-Style": "posix",
+   "Protocol-Version": "1.3",
+   "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+   "V8-Version": "15.7.112.43",
+   "WebKit-Version": "537.36 (@4b3d0dabb8250b6f152d2d85d79e7706e309d087)",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:40691/devtools/browser/<redacted>"
+}
+
+GET /json/list -> 200
+[ {
+   "description": "",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@4b3d0dabb8250b6f152d2d85d79e7706e309d087/inspector.html?ws=127.0.0.1:40691/devtools/page/<redacted>",
+   "faviconUrl": "https://app.coderabbit.ai/ui/releases/candidate-prod-b6940e8b19bef9c6e06770d75ea3935c6fdb0e8b-6926c1cf59081137f57b06d99c31a224-46298122226-1/favicon.ico",
+   "id": "<redacted>",
+   "title": "Sign in · CodeRabbit",
+   "type": "page",
+   "url": "https://app.coderabbit.ai/login",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:40691/devtools/page/<redacted>"
+}, {
+   "description": "",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@4b3d0dabb8250b6f152d2d85d79e7706e309d087/inspector.html?ws=127.0.0.1:40691/devtools/page/<redacted>",
+   "id": "<redacted>",
+   "title": "chrome://webui-toolbar.top-chrome",
+   "type": "browser_ui",
+   "url": "chrome://webui-toolbar.top-chrome/",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:40691/devtools/page/<redacted>"
+}, {
+   "description": "",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@4b3d0dabb8250b6f152d2d85d79e7706e309d087/inspector.html?ws=127.0.0.1:40691/devtools/page/<redacted>",
+   "id": "<redacted>",
+   "title": "Omnibox Popup",
+   "type": "browser_ui",
+   "url": "chrome://omnibox-popup.top-chrome/",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:40691/devtools/page/<redacted>"
+}, {
+   "description": "",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@4b3d0dabb8250b6f152d2d85d79e7706e309d087/worker_app.html?ws=127.0.0.1:40691/devtools/page/<redacted>",
+   "id": "<redacted>",
+   "title": "Service Worker https://app.coderabbit.ai/service-worker.js",
+   "type": "service_worker",
+   "url": "https://app.coderabbit.ai/service-worker.js",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:40691/devtools/page/<redacted>"
+}, {
+   "description": "",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@4b3d0dabb8250b6f152d2d85d79e7706e309d087/worker_app.html?ws=127.0.0.1:40691/devtools/page/<redacted>",
+   "id": "<redacted>",
+   "title": "Service Worker https://t.coderabbit.ai/_/service_worker/6b40/sw.js?origin=<redacted>",
+   "type": "service_worker",
+   "url": "https://t.coderabbit.ai/_/service_worker/6b40/sw.js?origin=<redacted>",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:40691/devtools/page/<redacted>"
+}, {
+   "description": "",
+   "devtoolsFrontendUrl": "https://chrome-devtools-frontend.appspot.com/serve_rev/@4b3d0dabb8250b6f152d2d85d79e7706e309d087/worker_app.html?ws=127.0.0.1:40691/devtools/page/<redacted>
+ws=ws://127.0.0.1:40691/devtools/browser/<redacted>
+ws_open=true
+-- Storage.getCookies -> 28 cookies
+  COOKIE name=__cf_bm domain=.hs-scripts.com path=/ secure=true httpOnly=true len=199 prefix=<redacted>
+  COOKIE name=__cf_bm domain=.usemessages.com path=/ secure=true httpOnly=true len=199 prefix=<redacted>
+  COOKIE name=__cf_bm domain=.hs-banner.com path=/ secure=true httpOnly=true len=199 prefix=<redacted>
+  COOKIE name=__cf_bm domain=.hs-analytics.net path=/ secure=true httpOnly=true len=199 prefix=<redacted>
+  COOKIE name=_dd_s_v2 domain=app.coderabbit.ai path=/ secure=true httpOnly=false len=127 prefix=<redacted>
+  COOKIE name=__client domain=.clerk.coderabbit.ai path=/ secure=true httpOnly=true len=518 prefix=<redacted>
+  COOKIE name=__client_uat domain=.coderabbit.ai path=/ secure=true httpOnly=false len=1 prefix=<redacted>
+  COOKIE name=__client_uat_E5XTgLuW domain=.coderabbit.ai path=/ secure=true httpOnly=false len=1 prefix=<redacted>
+  COOKIE name=__cf_bm domain=.clerk.coderabbit.ai path=/ secure=true httpOnly=true len=199 prefix=<redacted>
+  COOKIE name=_cfuvid domain=.clerk.coderabbit.ai path=/ secure=true httpOnly=true len=114 prefix=<redacted>
+  COOKIE name=visitor_id domain=.coderabbit.ai path=/ secure=true httpOnly=false len=14 prefix=<redacted>
+  COOKIE name=visitor_id domain=app.coderabbit.ai path=/ secure=true httpOnly=false len=14 prefix=<redacted>
+  COOKIE name=__cf_bm domain=.hsforms.com path=/ secure=true httpOnly=true len=199 prefix=<redacted>
+  COOKIE name=_ga domain=.coderabbit.ai path=/ secure=false httpOnly=false len=27 prefix=<redacted>
+  COOKIE name=FPAU domain=.coderabbit.ai path=/ secure=true httpOnly=false len=24 prefix=<redacted>
+  COOKIE name=FPGSID domain=.coderabbit.ai path=/ secure=true httpOnly=false len=59 prefix=<redacted>
+  COOKIE name=ph_phc_o9zwXDy4Jo63jrdkmasqRFbMWAREqGsDvqpRAagcaEqD_posthog domain=.coderabbit.ai path=/ secure=true httpOnly=false len=274 prefix=<redacted>
+  COOKIE name=__hstc domain=.coderabbit.ai path=/ secure=false httpOnly=false len=86 prefix=<redacted>
+  COOKIE name=hubspotutk domain=.coderabbit.ai path=/ secure=false httpOnly=false len=32 prefix=<redacted>
+  COOKIE name=__hssrc domain=.coderabbit.ai path=/ secure=false httpOnly=false len=1 prefix=<redacted>
+  COOKIE name=__hssc domain=.coderabbit.ai path=/ secure=false httpOnly=false len=25 prefix=<redacted>
+  COOKIE name=_cioanonid domain=.coderabbit.ai path=/ secure=false httpOnly=false len=36 prefix=<redacted>
+  COOKIE name=__cf_bm domain=.hubspot.com path=/ secure=true httpOnly=true len=199 prefix=<redacted>
+  COOKIE name=_ga_ZNFMECQD2S domain=.coderabbit.ai path=/ secure=false httpOnly=false len=54 prefix=<redacted>
+  COOKIE name=_ga_2VE0FX03CD domain=.coderabbit.ai path=/ secure=false httpOnly=false len=54 prefix=<redacted>
+  COOKIE name=__Secure-STRP domain=.google.com path=/ secure=true httpOnly=false len=100 prefix=<redacted>
+  COOKIE name=SEARCH_SAMESITE domain=.google.com path=/ secure=false httpOnly=false len=8 prefix=<redacted>
+  COOKIE name=NID domain=.google.com path=/ secure=true httpOnly=true len=324 prefix=<redacted>
+-- Network.getAllCookies -> 0 cookies
+-- targets=8
+  TARGET type=service_worker url=https://app.coderabbit.ai/service-worker.js title=Service Worker https://app.coderabbit.ai/service-worker.js
+  TARGET type=service_worker url=https://t.coderabbit.ai/_/service_worker/6b40/sw.js?origin=<redacted> title=Service Worker https://t.coderabbit.ai/_/service_worker/6b40/sw.js?origin=<redacted>
+  TARGET type=service_worker url=chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/background.js title=Service Worker chrome-extension://admccjkmockfdflocgggjfgdacdodkdf/background.js
+  TARGET type=service_worker url=chrome-extension://glbjnfimcajjenihimblfaponejbkoph/background.js title=Service Worker chrome-extension://glbjnfimcajjenihimblfaponejbkoph/background.js
+  TARGET type=worker url= title=
+  TARGET type=worker url= title=
+  TARGET type=browser_ui url=chrome://omnibox-popup.top-chrome/ title=Omnibox Popup
+  TARGET type=page url=https://app.coderabbit.ai/login title=Sign in · CodeRabbit
+DONE
