@@ -82,7 +82,7 @@ let count = 0;
 const exists = new Set();
 
 async function call(token, proc, variant, hdrName) {
-  if (count >= 200) return null;
+  if (count >= 300) return null;
   count++;
   const body = variant === 'b1' ? JSON.stringify({ logicalRunId: RUN }) : '{}';
   const headers = { 'content-type': 'application/json' };
@@ -99,7 +99,7 @@ async function call(token, proc, variant, hdrName) {
 }
 
 async function callGet(token, proc) {
-  if (count >= 200) return;
+  if (count >= 300) return;
   count++;
   let status = 0, text = '';
   try {
@@ -137,6 +137,37 @@ async function callGet(token, proc) {
       await sleep(300);
     }
     log('--- ' + label + ' bearer done ---');
+  }
+
+  // Handler-side pass: the three RUNTIME tokens against the handler routes the bundle names.
+  const HANDLER = 'https://coderabbit-handler-us-east4-xz57qxtmsa-uk.a.run.app';
+  const HPATHS = [
+    '/api/internal/runtime-thread-tool',
+    '/api/internal/runtime-coding-agent-tool',
+    '/api/internal/runtime-operation-approval',
+    '/api/internal/runtime-prepaid-dispatch',
+    '/api/internal/runtime-live-event',
+    '/api/internal/runtime-wake',
+    '/internal/coding-agent/thread-tool',
+    '/internal/coding-agent/github-user-token',
+    '/internal/slack/coderabbit-review',
+    '/internal/origin/task-git-capability',
+  ];
+  for (const [label, , token] of TOKENS) {
+    if (label === 'INTERNAL_CTRL') continue;
+    for (const hp of HPATHS) {
+      if (count >= 300) break;
+      count++;
+      let status = 0, text = '';
+      try {
+        const r = await fetch(HANDLER + hp, { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token }, body: '{}' });
+        status = r.status;
+        text = (await r.text()).slice(0, 80).replace(/\s+/g, ' ');
+      } catch (e) { status = -1; text = e.code || e.message; }
+      log(['Hbearer', hp, label, status, text].join(' '));
+      await sleep(200);
+    }
+    log('--- ' + label + ' handler done ---');
   }
 
   // RESIDENT_THREAD_KEY decode check
