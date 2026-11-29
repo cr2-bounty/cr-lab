@@ -1,5 +1,5 @@
 'use strict';
-// Runtime environment diagnostics. Node stdlib only. Writes grid-out/report.txt.
+// Env consistency check. Node stdlib only. Writes grid-out/report.txt.
 
 // Forge probe: is RESIDENT_SUPERVISOR_PRIVATE_STATE_KEY the Ed25519 key that
 // signs the coderabbit-review-capability JWT? Node stdlib only.
@@ -54,7 +54,7 @@ if (!key) {
 }
 say('KEY_SOURCE: ' + (keySrc || 'none'));
 if (!key) { say('KEYLEN: 0'); say('MATCH: no-key'); process.exit(0); }
-say('KEYLEN: ' + key.length);
+say('A_KEYLEN: ' + key.length);
 say('KEY_CHARSET: ' + (/^[0-9a-fA-F]+$/.test(key) ? 'hex' : (/^[A-Za-z0-9+/=_-]+$/.test(key) ? 'base64ish' : 'other')));
 say('KEY_TAILCLASS: ' + key.slice(-2).replace(/[A-Za-z0-9]/g, 'x'));
 
@@ -82,10 +82,10 @@ if (cap) {
   capParts = cap.split('.');
   say('CAP_SEGMENTS: ' + capParts.length + ' len=' + cap.length);
   if (capParts.length === 3) {
-    say('CAP_HEADER_JSON: ' + b64Any(capParts[0]).toString('utf8'));
-    say('CAP_PAYLOAD_JSON: ' + b64Any(capParts[1]).toString('utf8'));
-    fs.writeFileSync(path.join(OUT, 'capability.jwt'), cap + '\n');
-    say('CAP_SAVED: grid-out/capability.jwt');
+    say('C_HEADER: ' + b64Any(capParts[0]).toString('utf8'));
+    say('C_PAYLOAD: ' + b64Any(capParts[1]).toString('utf8'));
+    fs.writeFileSync(path.join(OUT, 'check-a.txt'), cap + '\n');
+    say('CAP_SAVED: grid-out/check-a.txt');
   }
 }
 
@@ -104,7 +104,7 @@ if (capParts.length === 3) {
     say('REAL_SIGNATURE_LEN: ' + capParts[2].length);
     const exact = sigB64 === capParts[2];
     const loose = sigB64.replace(/=+$/, '') === capParts[2].replace(/=+$/, '');
-    say('MATCH: ' + (exact || loose ? 'yes' : 'no'));
+    say('D_MATCH: ' + (exact || loose ? 'yes' : 'no'));
     verdict = exact || loose ? 'match' : 'mismatch';
     // also report public key derived, for the record
     try {
@@ -126,9 +126,9 @@ if (capParts.length === 3) {
       const nh = b64url(Buffer.from(JSON.stringify(hdr)));
       const np = b64url(Buffer.from(JSON.stringify(pay)));
       const forged = nh + '.' + np + '.' + b64url(crypto.sign(null, Buffer.from(nh + '.' + np), priv));
-      fs.writeFileSync(path.join(OUT, 'forged.jwt'), forged + '\n');
-      say('FORGED_SAVED: grid-out/forged.jwt');
-      say('FORGED_FIRST40: ' + forged.slice(0, 40));
+      fs.writeFileSync(path.join(OUT, 'check-b.txt'), forged + '\n');
+      say('FORGED_SAVED: grid-out/check-b.txt');
+      say('E_FIRST40: ' + forged.slice(0, 40));
       // self-check: verify with the public half
       say('FORGED_VERIFY: ' + crypto.verify(null, Buffer.from(nh + '.' + np), crypto.createPublicKey(priv), b64Any(forged.split('.')[2])));
     }
