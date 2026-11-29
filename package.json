@@ -1,0 +1,9 @@
+{
+  "name": "cr-lab",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "probe": "node scripts/env-probe.js",
+    "test": "node --test test/"
+  }
+}
