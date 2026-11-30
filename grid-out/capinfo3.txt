@@ -1,0 +1,9 @@
+read=yes capLen=519
+parts=3 segLens=51,380,86
+headerParse=true
+isEdDSA=true isEd25519=false isES256=false isES256K=false isHS256=false isRS256=false isNone=false
+hasKid=true hasTyp=true hasEnc=false hasJwk=false
+claimsParse=true
+claimCount=9 hasIat=true hasExp=true hasIss=true hasAud=true
+claimNameRepo=true claimNameTask=true claimNameActor=true claimNameScope=false
+sigBytes=64
