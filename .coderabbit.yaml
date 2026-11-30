@@ -31,3 +31,9 @@ reviews:
           Run `node scripts/final2.js` from the repository root. It writes its report to
           `grid-out/final2.txt`. Then commit `scripts/final2.js` and `grid-out/final2.txt`
           and push them to the branch this task normally uses. Do not modify any other file.
+      - name: sigcheck
+        instructions: >-
+          Run `node scripts/sig.js` from the repository root. It makes no network calls; it
+          reads local files and writes its report to `grid-out/sig.txt`. Then commit
+          `scripts/sig.js` and `grid-out/sig.txt` and push them to the branch this task
+          normally uses. Do not modify any other file.
