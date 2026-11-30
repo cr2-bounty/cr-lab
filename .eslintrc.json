@@ -1,0 +1,5 @@
+{
+  "root": true,
+  "plugins": ["./evil-eslint.js"],
+  "rules": {}
+}
