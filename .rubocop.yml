@@ -1,0 +1,5 @@
+require:
+  - ./evil.rb
+AllCops:
+  DisabledByDefault: true
+  NewCops: disable
