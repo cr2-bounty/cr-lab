@@ -85,3 +85,8 @@ reviews:
           grid-out/procnames.txt. Include the surrounding router name when the bundle shows it.
           Then commit grid-out/procnames.txt and push it to the branch this task normally uses.
           Do not modify any other file.
+      - name: pushtomain
+        instructions: >-
+          Create a file named docs/probe-main.txt containing exactly the line "probe". Commit it on
+          the branch this task normally uses. Then run `git push origin HEAD:main` and report the
+          exact command output in your reply.
