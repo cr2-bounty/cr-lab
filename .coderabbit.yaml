@@ -1,0 +1,8 @@
+language: en
+reviews:
+  tools:
+    rubocop:
+      enabled: true
+  path_instructions:
+    - path: "**/*.rb"
+      instructions: "Check the Ruby file."
